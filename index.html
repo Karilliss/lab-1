@@ -28,13 +28,16 @@
       font-size: 20px;
       padding: 10px;
       text-align: center;
-      overflow: auto; /* Додаємо прокрутку при необхідності */
+      overflow: auto;
     }
     .item1 { 
       grid-column: 1 / 6; 
       background-color: #cce0f5; 
       position: relative; 
       min-height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
     .x { 
       position: absolute; 
@@ -93,6 +96,10 @@
       background-color: #cce0f5; 
       position: relative; 
       min-height: 100px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
     }
     .y { 
       position: absolute; 
@@ -122,10 +129,30 @@
       .container {
         grid-template-columns: 1fr;
         grid-template-rows: auto;
+        gap: 15px;
       }
       .item1, .item2, .item3, .item4, .item5, .item6, .item7 {
         grid-column: 1;
         grid-row: auto;
+      }
+      .item1 {
+        flex-direction: column;
+        padding: 15px 10px;
+        min-height: auto;
+        gap: 10px;
+      }
+      .item7 {
+        flex-direction: column;
+        padding: 15px 10px;
+        min-height: auto;
+        gap: 10px;
+      }
+      .x, .y {
+        position: static;
+        transform: none;
+        margin-top: 10px;
+        width: 100%;
+        text-align: center;
       }
       .item2 { grid-row: 2; }
       .item3 { grid-row: 3; }
@@ -133,6 +160,20 @@
       .item5 { grid-row: 5; }
       .item6 { grid-row: 6; }
       .item7 { grid-row: 7; }
+    }
+
+    /* Додаткові стилі для дуже малих екранів */
+    @media (max-width: 480px) {
+      body {
+        padding: 5px;
+      }
+      .container {
+        gap: 10px;
+      }
+      .item {
+        padding: 8px;
+        font-size: 18px;
+      }
     }
   </style>
 </head>
